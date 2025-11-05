@@ -1,0 +1,29 @@
+# Java 编译文件
+*.class
+*.jar
+*.war
+*.ear
+
+# 构建输出目录
+target/
+build/
+out/
+bin/
+
+# IDE 文件
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse
+.settings/
+.project
+.classpath
+
+# 日志文件
+*.log
+
+# 系统文件
+.DS_Store
+Thumbs.db

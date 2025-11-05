@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>报名信息</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/nav.css">
+    <script src="/js/nav-info.js"></script>
+
+    <link rel="stylesheet" href="/css/student/registration.css">
+</head>
+<body>
+    <div th:replace="~{fragments/student :: sidebar}"></div>
+    <div th:replace="~{fragments/student :: top-content}"></div>
+
+    <div class="container">
+        <div class="table-header">
+            <h2 class="table-title"><i class="fas fa-clipboard-list"></i> 指导队伍报名情况</h2>
+            <div class="header-actions">
+                <div class="filter-section">
+                    <label for="statusFilter">筛选:</label>
+                    <select id="statusFilter" class="filter-select">
+                        <option value="ALL" selected>全部</option>
+                        <option value="WAIT">待审核</option>
+                        <option value="PASS">已通过</option>
+                        <option value="REFUSE">已拒绝</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                    <tr>
+                        <th>编号</th>
+                        <th>状态</th>
+                        <th>比赛名称</th>
+                        <th>队伍名称</th>
+                        <th>指导老师</th>
+                        <th>队长</th>
+                        <th>队员</th>
+                        <th>报名日期</th>
+                    </tr>
+                    </thead>
+                    <tbody th:if="${regList != null and !regList.isEmpty()}">
+                    <tr class="reg-item" th:each="reg : ${regList}">
+                        <td th:text="${reg.regId}"></td>
+                        <td>
+                            <span class="status-badge" th:classappend="'status-'+${reg.status}" th:text="${reg.status == 'WAIT'? '待审核' : (reg.status == 'PASS'? '已通过' : '已拒绝')}"></span>
+                        </td>
+                        <td>
+                            <strong th:text="${reg.compName}"></strong>
+                        </td>
+                        <td>
+                            <strong th:text="${reg.teamName}"></strong>
+                        </td>
+                        <td>
+                            <strong th:text="${reg.thName}"></strong>
+                        </td>
+                        <td>
+                            <strong th:text="${reg.captainName}"></strong>
+                        </td>
+                        <td>
+                            <div class="members">
+                                <span><strong th:text="${reg.member1Name}"></strong></span>
+                                <span><strong th:text="${reg.member2Name}"></strong></span>
+                                <span><strong th:text="${reg.member3Name}"></strong></span>
+                            </div>
+                        </td>
+                        <td th:text="${reg.registrationDate}"></td>
+                    </tr>
+                    </tbody>
+
+                    <tbody th:if="${regList == null or regList.isEmpty()}">
+                    <tr>
+                        <td colspan="9" class="empty-state">
+                            <i class="fas fa-clipboard-list"></i>
+                            <h3>暂无报名信息</h3>
+                            <p>暂无报名信息，请等待管理员审核。</p>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const statusFilter = document.getElementById('statusFilter');
+            if (statusFilter) {
+                statusFilter.addEventListener('change', function() {
+                    const selectedStatus = this.value;
+                    const regItems = document.querySelectorAll('.reg-item');
+
+                    regItems.forEach(item => {
+                        const statusBadge = item.querySelector('.status-badge');
+                        if (statusBadge) {
+                            const statusText = statusBadge.textContent.trim();
+
+                            if (selectedStatus === 'ALL' ||
+                                (selectedStatus === 'WAIT' && statusText === '待审核') ||
+                                (selectedStatus === 'PASS' && statusText === '已通过') ||
+                                (selectedStatus === 'REFUSE' && statusText === '已拒绝')) {
+                                item.style.display = '';
+                            } else {
+                                item.style.display = 'none';
+                            }
+                        }
+                    });
+                });
+            }
+        })
+    </script>
+</body>
+</html>

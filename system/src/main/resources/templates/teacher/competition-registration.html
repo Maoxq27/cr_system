@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>赛事报名</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/nav.css">
+    <script src="/js/nav-info.js"></script>
+    <script src="/js/msg.js"></script>
+
+    <link rel="stylesheet" href="/css/teacher/comp-reg.css">
+</head>
+<body>
+<div th:replace="~{fragments/teacher :: sidebar}"></div>
+<div th:replace="~{fragments/teacher :: top-content}"></div>
+
+<div id="error" th:text="${error}" style="display: none"></div>
+<div id="success" th:text="${success}" style="display: none"></div>
+
+<div class="container">
+    <div class="comp-list">
+        <div class="list-header">
+            <h2 class="list-title"><i class="fas fa-clipboard-list"></i> 赛事列表</h2>
+            <div class="filter-section">
+                <label for="statusFilter">筛选:</label>
+                <select id="statusFilter" class="filter-select">
+                    <option value="ALL">全部</option>
+                    <option value="NS">未开始</option>
+                    <option value="R" selected>报名中</option>
+                    <option value="IP">进行中</option>
+                    <option value="F">已结束</option>
+                </select>
+            </div>
+        </div>
+
+        <div th:if="${CompList != null and !CompList.isEmpty()}">
+            <div class="comp-item" th:each="comp : ${CompList}">
+                <div class="comp-header">
+                    <span class="comp-id"><strong>编号: </strong><span th:text="${comp.getCompId()}"></span></span>
+                    <span class="status-badge" th:classappend="'S-' + ${comp.status}"
+                          th:text="${comp.status == 'NS' ? '未开始' : (comp.status == 'R' ? '报名中' : (comp.status == 'IP' ? '进行中' : (comp.status == 'F' ? '已结束' : '未知状态')))}"></span>
+                </div>
+
+                <h3 class="comp-name" th:text="${comp.getCompName()}"></h3>
+
+                <em class="comp-description" th:text="${comp.getDescription()}"></em>
+
+                <div class="comp-details">
+
+                    <div class="comp-detail">
+                        <span class="detail-icon"><i class="fas fa-building"></i> </span>
+                        <span><strong>举办方：</strong><span th:text="${comp.getOrganizer()}"></span></span>
+                    </div>
+
+                    <div class="comp-detail">
+                        <span class="detail-icon"><i class="fas fa-map-marker-alt"></i></span>
+                        <span><strong>地点：</strong><span th:text="${comp.getLocation()}"></span></span>
+                    </div>
+
+                    <div class="comp-detail">
+                        <span class="detail-icon"><i class="fas fa-play-circle"></i></span>
+                        <span><strong>开始时间:</strong> <span class="start-time" th:text="${comp.getStartTime()}"></span></span>
+                    </div>
+
+                    <div class="comp-detail">
+                        <span class="detail-icon"><i class="fas fa-stop-circle"></i></span>
+                        <span><strong>结束时间:</strong> <span class="end-time" th:text="${comp.getEndTime()}"></span></span>
+                    </div>
+
+                    <div class="comp-detail">
+                        <span class="detail-icon"><i class="fas fa-play-circle"></i></span>
+                        <span><strong>报名开始:</strong> <span class="start-reg-time" th:text="${comp.getStartDate()}"></span></span>
+                    </div>
+
+                    <div class="comp-detail">
+                        <span class="detail-icon"><i class="fas fa-hourglass-end"></i></span>
+                        <span><strong>报名截止:</strong> <span class="deadline-time" th:text="${comp.getDeadline()}"></span></span>
+                    </div>
+
+                    <div class="comp-detail">
+                        <span class="detail-icon"><i class="fas fa-users"></i></span>
+                        <span><strong>最大参赛队伍:</strong> <span th:text="${comp.getMaxTeams()}"></span></span>
+                    </div>
+
+                    <div class="comp-detail">
+                        <span class="detail-icon"><i class="fas fa-user-check"></i> </span>
+                        <span><strong>已报名队伍:</strong><span th:text="${comp.getRegCount()}"></span></span>
+                    </div>
+                </div>
+
+                <div class="action-btn">
+                    <button class="reg-btn" th:if="${comp.status == 'R'}" th:data-compid="${comp.getCompId()}" th:data-compName="${comp.getCompName()}">
+                        <i class="fas fa-arrow-circle-right"></i>
+                        报名
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${CompList == null or CompList.isEmpty()}" class="empty-list">
+            <i class="fas fa-clipboard-list"></i>
+            <p>暂无竞赛信息</p>
+        </div>
+    </div>
+
+    <div class="modal" id="regModal">
+        <div class="modal-content">
+            <div class="form-header">
+                <h2><i class="fas fa-user-plus"></i> 赛事报名</h2>
+                <div class="controls">
+                    <div class="controls-left">
+                        <button class="btn btn-selectAll" id="selectAllBtn">
+                            <i class="fas fa-check-square"></i>全选
+                        </button>
+
+                        <button class="btn btn-clear" id="clearAllBtn">
+                            <i class="fas fa-times-circle"></i>清除全选
+                        </button>
+
+                        <span class="counter">已选择：<span id="selectedCount">0</span>个队伍</span>
+                    </div>
+
+                    <div class="controls-right">
+                        <form th:action="@{/teacher/comp-reg}" method="post">
+                            <input type="hidden" name="compId" id="form-compId">
+                            <input type="hidden" name="teamIds" id="form-teamIds">
+                            <button class="btn btn-confirm" id="confirmBtn">
+                                <i class="fas fa-paper-plane"></i>确认
+                            </button>
+                        </form>
+
+                        <button class="btn btn-cancel" id="cancelBtn">
+                            <i class="fas fa-times"></i>取消
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-list" th:if="${teamInfoList != null and !teamInfoList.isEmpty()}">
+                <div class="form-group">
+                    <span>编号：<span id="compId"></span></span>
+                </div>
+                <div class="form-group">
+                    <h2>竞赛名称：<span id="compName"></span></h2>
+                </div>
+                <div class="form-group">
+                    <div class="team-item" th:each="team : ${teamInfoList}">
+                        <div class="item-header">
+                            <h3 th:text="${team.team.name}"></h3>
+                            <label class="item-checkbox">
+                                <input type="checkbox" class="team-checkbox" th:data-id="${team.team.teamId}">
+                            </label>
+                        </div>
+
+                        <p><i class="fas fa-id-card"></i>队伍编号：<span th:text="${team.team.teamId}"></span> </p>
+
+                        <div class="members">
+                            <div class="member" th:each="member : ${team.members}" th:if="${!team.members.isEmpty()}">
+                                    <span th:text="${member.student.name}"></span>
+                            </div>
+                        </div>
+
+                        <div class="empty-members" th:if="${team.members.isEmpty()}">
+                            <i class="fas fa-user-times"></i>
+                            <p>暂无成员</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="empty-list" th:if="${teamInfoList == null or teamInfoList.isEmpty()}">
+                <i class="fas fa-times-circle"></i>
+                <p>暂无队伍信息</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const statusFilter = document.getElementById('statusFilter');
+        if (statusFilter) {
+
+            statusFilter.value = 'R'
+            filterItemsByStatus('R')
+            statusFilter.addEventListener('change', function () {
+                const selectedStatus = this.value;
+                filterItemsByStatus(selectedStatus);
+            });
+        }
+
+        function filterItemsByStatus(selectedStatus) {
+            const compItems = document.querySelectorAll('.comp-item');
+
+            compItems.forEach(item => {
+                const status = item.querySelector('.status-badge');
+                if (status){
+                    const statusText = status.textContent;
+                    if (selectedStatus === 'ALL' || (selectedStatus === 'NS' && statusText === '未开始') ||
+                        (selectedStatus === 'R' && statusText === '报名中') ||
+                        (selectedStatus === 'IP' && statusText === '进行中') ||
+                        (selectedStatus === 'F' && statusText === '已结束')) {
+                        item.style.display = '';
+                    }else {
+                        item.style.display = 'none';
+                    }}
+
+            })
+        }
+
+
+        const regModal = document.getElementById('regModal')
+        const closeBtn = document.querySelector('.btn-cancel')
+        const regBtns = document.querySelectorAll('.reg-btn')
+
+        regBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.getElementById('compId').textContent = this.dataset.compid
+                document.getElementById('compName').textContent = this.dataset.compname
+
+                regModal.style.display = 'block'
+            });
+        });
+
+        closeBtn.addEventListener('click', function() {
+            regModal.style.display = 'none'
+        });
+
+        window.addEventListener('click', function(event) {
+            if (event.target === regModal) {
+                regModal.style.display = 'none';
+            }
+        });
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const selectAllBtn = document.getElementById('selectAllBtn');
+        const clearAllBtn = document.getElementById('clearAllBtn');
+        const confirmBtn = document.getElementById('confirmBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const teamCheckboxes = document.querySelectorAll('.team-checkbox');
+        const selectedCountSpan = document.getElementById('selectedCount');
+
+        function updateSelectedCount() {
+            let selectedCount = 0;
+            teamCheckboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    selectedCount++;
+                }
+            });
+            selectedCountSpan.textContent = selectedCount;
+        }
+
+        function clearAllSelections() {
+            teamCheckboxes.forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            updateSelectedCount();
+        }
+
+        selectAllBtn.addEventListener('click', function() {
+            teamCheckboxes.forEach(checkbox => {
+                checkbox.checked = true;
+            });
+            updateSelectedCount();
+        });
+
+        clearAllBtn.addEventListener('click', clearAllSelections);
+
+        teamCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', updateSelectedCount);
+        });
+
+        cancelBtn.addEventListener('click', function() {
+            clearAllSelections();
+        });
+
+        confirmBtn.addEventListener('click', function() {
+            const compId = document.getElementById('compId').textContent;
+
+            const selectedTeams = [];
+            teamCheckboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    selectedTeams.push(checkbox.dataset.id);
+                }
+            });
+
+            document.getElementById('form-compId').value = compId;
+            document.getElementById('form-teamIds').value = selectedTeams.join(',');
+
+
+        });
+    });
+
+
+</script>
+
+</body>
+</html>

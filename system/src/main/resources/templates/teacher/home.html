@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>教师主页</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/nav.css">
+    <script src="/js/nav-info.js"></script>
+
+    <link rel="stylesheet" href="/css/teacher/home.css">
+</head>
+<body>
+    <div th:replace="~{fragments/teacher :: sidebar}"></div>
+    <div th:replace="~{fragments/teacher :: top-content}"></div>
+
+    <div class="container">
+        <div class="data-cards">
+            <div class="data-card">
+                <div class="data-icon" style="background: #e6f7ee; color: #00a65a;">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+
+                <div class="data-content">
+                    <div class="value" th:text="${StudentCount}"></div>
+                    <div class="label">学生数量</div>
+                </div>
+            </div>
+
+            <div class="data-card">
+                <div class="data-icon" style="background: #e6f0ff; color: #3498db;">
+                    <i class="fas fa-users"></i>
+                </div>
+
+                <div class="data-content">
+                    <div class="value" th:text="${TeamCount}"></div>
+                    <div class="label">指导队伍数量</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="team-list">
+            <div class="team-header">
+                <div class="team-title">
+                    <h2>指导队伍列表</h2>
+                </div>
+
+                <div class="team-actions">
+                    <a th:href="@{/teacher/teams}" class="btn btn-action">
+                        <i class="fas fa-info-circle"></i>详细信息
+                    </a>
+
+                    <a th:href="@{/teacher/competition-registration}" class="btn btn-action">
+                        <i class="fas fa-edit"></i>报名比赛
+                    </a>
+                </div>
+            </div>
+
+            <div class="team" th:if="${teamInfoList != null and !teamInfoList.isEmpty()}">
+                <div class="team-item" th:each="teamInfo : ${teamInfoList}">
+                    <div class="item-header">
+                        <span class="team-id">队伍ID: <span th:text="${teamInfo.team.teamId}"></span></span>
+                    </div>
+
+                    <div class="item-details">
+                        <div class="item-detail">
+                            <span class="detail-icon"><i class="fas fa-users"></i> </span>
+                            <span><strong>队伍名称：</strong><span th:text="${teamInfo.team.name}"></span></span>
+                        </div>
+
+                        <div class="item-detail">
+                            <span class="detail-icon"><i class="fas fa-calendar-alt"></i></span>
+                            <span><strong>创建时间：</strong><span th:text="${teamInfo.team.createdTime}"></span> </span>
+                        </div>
+
+                        <div class="item-detail">
+                            <span class="detail-icon"><i class="fas fa-user"></i></span>
+                            <div class="team-members" th:if="${teamInfo.members != null and !teamInfo.members.isEmpty()}" th:each="member : ${teamInfo.members}">
+                                <div class="member">
+                                    <span th:text="${member.student.name}"></span>
+                                    <span class="team-member-role" th:text="${member.tmRole == 'CAPTAIN' ? '队长' : '队员'}"></span>
+                                </div>
+                            </div>
+
+                            <div class="notAll-members" th:if="${teamInfo.members.size() < 4}">
+                                <span class="detail-icon"><i class="fas fa-user-friends"></i> </span>
+                                <span>暂无其他成员</span>
+                            </div>
+
+                            <div class="empty-member" th:if="${teamInfo.members == null or teamInfo.members.isEmpty()}">
+                                <span class="detail-icon"><i class="fas fa-times-circle"></i> </span>
+                                <span>暂无成员</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="empty" th:if="${teamInfoList == null or teamInfoList.isEmpty()}">
+                <i class="fas fa-times-circle"></i>
+                <p>暂时没有指导队伍参赛</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

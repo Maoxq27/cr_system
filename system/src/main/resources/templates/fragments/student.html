@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>学生页面通用模板</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light-bg: #f8f9fa;
+            --dark-text: #34495e;
+            --light-text: #7f8c8d;
+            --border: #e0e6ed;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --group-color: #9b59b6;
+        }
+
+        body {
+            display: flex;
+            background-color: var(--light-bg);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* 侧边栏导航 */
+        .sidebar {
+            width: 240px;
+            background: var(--primary);
+            color: white;
+            height: 100%;
+            padding: 20px 0;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            padding: 0 20px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            background: var(--secondary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+        }
+
+        .logo i {
+            font-size: 18px;
+        }
+
+        .sidebar-header h2 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 0 15px;
+        }
+
+        .nav-item {
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .nav-item i {
+            font-size: 18px;
+            margin-right: 12px;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* 主内容区 */
+        .top-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .topbar {
+            height: 60px;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            z-index: 10;
+        }
+
+        .page-title h1 {
+            font-size: 24px;
+            color: var(--dark-text);
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .admin-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            margin-right: 10px;
+        }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 200px;
+            padding: 10px 0;
+            z-index: 100;
+            display: none;
+        }
+
+        .admin-profile:hover .profile-dropdown {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            color: var(--dark-text);
+            text-decoration: none;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(52, 152, 219, 0.1);
+        }
+
+        .dropdown-item i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+            color: var(--secondary);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            color: var(--dark-text);
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        td {
+            color: var(--dark-text);
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+
+
+        .team-tag i {
+            margin-right: 4px;
+            font-size: 10px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-text);
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--light-bg);
+            font-size: 14px;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+            font-size: 16px;
+            color: var(--secondary);
+        }
+
+        .member-badge i {
+            font-size: 12px;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+<div class="sidebar" th:fragment="sidebar">
+    <div class="sidebar-header">
+        <div class="logo">
+            <i class="fas fa-trophy"></i>
+        </div>
+        <h2>竞赛管理系统</h2>
+    </div>
+    <ul class="nav-menu">
+        <li class="nav-item" th:classappend="${#strings.equals(currentPage, 'home')} ? 'active'">
+            <a th:href="@{/student/home}">
+                <i class="fas fa-home"></i>
+                <span>主页</span>
+            </a>
+        </li>
+        <li class="nav-item" th:classappend="${#strings.equals(currentPage, 'info')} ? 'active'">
+            <a th:href="@{/student/info-management}">
+                <i class="fas fa-user-cog"></i>
+                <span>个人信息维护</span>
+            </a>
+        </li>
+
+        <li class="nav-item" th:classappend="${#strings.equals(currentPage, 'competition')} ? 'active'">
+            <a th:href="@{/student/competition}">
+                <i class="fas fa-flag"></i>
+                <span>近期赛事</span>
+            </a>
+        </li>
+        <li class="nav-item" th:classappend="${#strings.equals(currentPage, 'registration')} ? 'active'">
+            <a th:href="@{/student/registration}">
+                <i class="fas fa-file-alt"></i>
+                <span>报名信息</span>
+            </a>
+        </li>
+
+        <li class="nav-item" th:classappend="${#strings.equals(currentPage,'team')} ? 'active'">
+            <a th:href="@{/student/team}">
+                <i class="fas fa-users"></i>
+                <span>我的队伍</span>
+            </a>
+        </li>
+    </ul>
+</div>
+
+<div class="top-content" th:fragment="top-content">
+    <div class="topbar">
+        <div class="page-title">
+            <h1 th:switch="${currentPage}">
+                <span th:case="home">主页</span>
+                <span th:case="competition">近期赛事</span>
+                <span th:case="registration">报名信息</span>
+                <span th:case="team">我的队伍</span>
+                <span th:case="info">个人信息维护</span>
+            </h1>
+        </div>
+        <div class="admin-profile">
+            <div class="admin-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div>
+                <span th:text="${username}"></span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+
+            <!-- 个人信息浮窗 -->
+            <div class="profile-dropdown">
+                <a class="dropdown-item" th:href="@{/student/info-management}">
+                    <i class="fas fa-user-cog"></i>
+                    <span>个人信息维护</span>
+                </a>
+                <a class="dropdown-item" th:href="@{/logout}">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>退出登录</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 导航菜单功能
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('click', function() {
+            // 移除其他项目的活动状态
+            document.querySelectorAll('.nav-item').forEach(el => {
+                el.classList.remove('active');
+            });
+
+            // 添加当前项目的活动状态
+            this.classList.add('active');
+        });
+    });
+
+    // 操作按钮效果
+    document.querySelectorAll('.action-btn').forEach(btn => {
+        btn.addEventListener('mouseover', function() {
+            if(this.classList.contains('edit-btn')) {
+                this.style.background = 'rgba(52, 152, 219, 0.2)';
+            } else if(this.classList.contains('delete-btn')) {
+                this.style.background = 'rgba(231, 76, 60, 0.2)';
+            }
+        });
+
+        btn.addEventListener('mouseout', function() {
+            if(this.classList.contains('edit-btn')) {
+                this.style.background = 'rgba(52, 152, 219, 0.1)';
+            } else if(this.classList.contains('delete-btn')) {
+                this.style.background = 'rgba(231, 76, 60, 0.1)';
+            }
+        });
+    });
+</script>
+
+
+</body>
+</html>

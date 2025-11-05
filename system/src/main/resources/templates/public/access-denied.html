@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>403 访问被拒绝</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+            padding: 60px 50px;
+            text-align: center;
+            width: 90%;
+            max-width: 700px;
+            animation: fadeIn 0.8s ease-out;
+            transform-style: preserve-3d;
+        }
+
+        .lock-icon {
+            font-size: 100px;
+            color: #ff416c;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+            filter: drop-shadow(0 5px 15px rgba(255, 65, 108, 0.3));
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: #333;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        p {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 35px;
+            line-height: 1.6;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .home-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(255, 65, 108, 0.4);
+            position: relative;
+            overflow: hidden;
+            transform: translateZ(20px);
+        }
+
+        .home-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 65, 108, 0.6);
+        }
+
+        .home-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .home-btn i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .error-code {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 1.1rem;
+            color: #aaa;
+            font-weight: 500;
+        }
+
+        .suggestions {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 40px;
+            text-align: left;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .suggestions h3 {
+            color: #444;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .suggestions h3 i {
+            margin-right: 10px;
+            color: #ff416c;
+        }
+
+        .suggestions ul {
+            padding-left: 20px;
+        }
+
+        .suggestions li {
+            margin-bottom: 10px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .shape-1 {
+            width: 200px;
+            height: 200px;
+            top: 10%;
+            left: 5%;
+            animation: float 15s infinite linear;
+        }
+
+        .shape-2 {
+            width: 150px;
+            height: 150px;
+            bottom: 15%;
+            right: 8%;
+            animation: float 18s infinite linear reverse;
+        }
+
+        .shape-3 {
+            width: 100px;
+            height: 100px;
+            top: 40%;
+            right: 20%;
+            animation: float 12s infinite linear;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(20px, -15px) rotate(30deg);
+            }
+            50% {
+                transform: translate(0, -30px) rotate(0deg);
+            }
+            75% {
+                transform: translate(-20px, -15px) rotate(-30deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 25px;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            p {
+                font-size: 1.1rem;
+            }
+
+            .lock-icon {
+                font-size: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="floating-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+</div>
+
+<div class="container">
+    <span class="error-code">Error: 403 Forbidden</span>
+
+    <div class="lock-icon">
+        <i class="fas fa-lock"></i>
+    </div>
+
+    <h1>403 访问被拒绝</h1>
+
+    <p>抱歉，您没有权限访问此页面。请确认您的账户具有所需权限或联系系统管理员。</p>
+
+    <a th:href="@{/index}" class="home-btn">
+        <i class="fas fa-home"></i> 返回首页
+    </a>
+
+    <div class="suggestions">
+        <h3><i class="fas fa-lightbulb"></i> 可能的解决方案：</h3>
+        <ul>
+            <li>使用具有适当权限的账户登录</li>
+            <li>联系系统管理员申请访问权限</li>
+            <li>检查您是否访问了正确的地址</li>
+            <li>刷新页面或清除浏览器缓存后重试</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    // 添加简单的交互效果
+    document.querySelector('.home-btn').addEventListener('mouseenter', function() {
+        this.querySelector('i').style.transform = 'translateX(5px)';
+    });
+
+    document.querySelector('.home-btn').addEventListener('mouseleave', function() {
+        this.querySelector('i').style.transform = 'translateX(0)';
+    });
+</script>
+</body>
+</html>

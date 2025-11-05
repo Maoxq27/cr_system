@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>系统错误</title>
+    <link rel="stylesheet" th:href="@{/css/public/error.css}">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/4.6.0/css/bootstrap.min.css">
+</head>
+<body>
+<div class="error-container">
+    <h1 th:text="${status + ' - ' + error}">错误代码 - 错误类型</h1>
+    
+    <div class="alert alert-danger mt-4">
+        <p><strong>发生时间：</strong><span th:text="${timestamp}">2023-08-16 14:30:00</span></p>
+        <p><strong>请求路径：</strong><span th:text="${path}">/api/example</span></p>
+        <p th:if="${message}" class="mb-0"><strong>详细信息：</strong><span th:text="${message}">示例错误信息</span></p>
+    </div>
+
+    <div th:if="${trace}" class="debug-info bg-light p-3 mt-4 rounded">
+        <h5 class="text-danger">调试信息:</h5>
+        <pre class="small text-muted" th:text="${trace}">堆栈跟踪...</pre>
+    </div>
+
+    <div class="mt-4">
+        <a th:href="@{/}" class="btn btn-primary">返回首页</a>
+        <button class="btn btn-outline-secondary ml-2" onclick="history.back()">返回上一页</button>
+    </div>
+</div>
+</body>
+</html>

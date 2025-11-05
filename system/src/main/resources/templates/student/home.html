@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>学生主页</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/nav.css">
+    <script src="/js/nav-info.js"></script>
+    <link rel="stylesheet" href="/css/student/home.css">
+
+</head>
+<body>
+    <div th:replace="~{fragments/student :: sidebar}"></div>
+    <div th:replace="~{fragments/student :: top-content}"></div>
+
+    <div class="container">
+            <div class="my-team">
+                <div class="team-cards">
+                    <div class="team-header">
+                        <h2>我参加的队伍</h2>
+                        <a th:href="@{/student/team}" class="to-team">
+                            <i class="fas fa-users"></i>
+                            前往详细
+                        </a>
+
+                    </div>
+                    <div class="team-card" th:if="${teamInfo != null && !teamInfo.isEmpty()}">
+                        <div class="team-info" th:each="team : ${teamInfo}">
+                            <div class="team-name">
+                                <span class="name-label">队伍名称</span>
+                                <span th:text="${team.team.name}"></span>
+                            </div>
+                            <div class="myRole">
+                                <span class="role-label">我的角色</span>
+                                <span th:text="${team.tmRole == 'CAPTAIN' ? '队长' : '队员'}"></span>
+                            </div>
+                            <div class="join-time">
+                                <span class="time-label">加入时间</span>
+                                <span th:text="${team.joinTime}"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="empty-team-card" th:if="${teamInfo == null || teamInfo.isEmpty()}">
+                        <i class="fas fa-ban"></i>
+                        <p>暂无参加的队伍</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recentCompInfos">
+                <div class="comp-header">
+                    <h2>最近比赛信息</h2>
+                    <a th:href="@{/student/competition}" class="to-comp"><i class="fas fa-clipboard-list"></i>前往详细</a>
+                </div>
+                <div class="compInfo-card" th:if="${recentCompInfoList != null && !recentCompInfoList.isEmpty()}">
+                    <div class="comp-card" th:each="comp : ${recentCompInfoList}">
+                        <div class="comp-header">
+                            <span class="comp-id"><strong>编号：</strong><span th:text="${comp.compId}"></span></span>
+                            <span class="status-badge" th:classappend="'S-' + ${comp.status}"
+                                  th:text="${comp.status == 'NS' ? '未开始' : (comp.status == 'R' ? '报名中' : (comp.status == 'IP' ? '进行中' : (comp.status == 'F' ? '已结束' : '未知状态')))}"></span>
+                        </div>
+
+                        <h3 class="comp-name" th:text="${comp.compName}"></h3>
+
+                        <em class="comp-description" th:text="${comp.description}"></em>
+
+                        <span class="comp-time">
+                            比赛时间：
+                            <span th:text="${comp.startTime}"></span>
+                            至
+                            <span th:text="${comp.endTime}"></span>
+                        </span>
+
+                        <span class="reg-time">
+                            报名时间：
+                            <span th:text="${comp.startDate}"></span>
+                            至
+                            <span th:text="${comp.deadline}"></span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="empty-comp-card" th:if="${recentCompInfoList == null || recentCompInfoList.isEmpty()}">
+                <i class="fas fa-clipboard-list"></i>
+                <p>暂无比赛信息</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

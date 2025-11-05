@@ -1,0 +1,285 @@
+.container {
+    margin-left: 250px;
+    padding: 30px;
+    max-width: 1100px;
+    margin-right: auto;
+}
+
+/* 页面头部样式 */
+.teams-header {
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+.teams-header h2 {
+    color: #1e293b;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0;
+    position: relative;
+    padding-left: 15px;
+}
+
+.teams-header h2:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 80%;
+    width: 4px;
+    background: #3b82f6;
+    border-radius: 4px;
+}
+
+/* 队伍列表布局 */
+.team-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+/* 队伍卡片样式 */
+.team-items {
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.06);
+    padding: 28px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+}
+
+.team-items:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+    border-color: #cbd5e1;
+}
+
+.team-items h2 {
+    font-size: 24px;
+    margin-top: 0;
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid #e2e8f0;
+    color: #1e293b;
+    position: relative;
+    font-weight: 700;
+}
+
+.team-items h2:after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 80px;
+    height: 2px;
+    background: #3b82f6;
+}
+
+/* 队伍信息项样式 */
+.team-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid #f1f5f9;
+    align-items: center;
+}
+
+.team-item i {
+    margin-right: 12px;
+    color: #3b82f6;
+    min-width: 20px;
+    font-size: 18px;
+}
+
+.team-item:last-child {
+    border-bottom: none;
+}
+
+.team-item > span:first-child {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    color: #475569;
+    font-size: 16px;
+}
+
+.team-item > span:last-child {
+    font-weight: 600;
+    color: #1e293b;
+    text-align: right;
+    max-width: 60%;
+    font-size: 16px;
+}
+
+/* 成员列表样式 */
+.members {
+    width: 100%;
+}
+
+.member-header {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    color: #475569;
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+.member-header i {
+    margin-right: 12px;
+    color: #3b82f6;
+    min-width: 20px;
+    font-size: 18px;
+}
+
+.member {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f5f9;
+    align-items: center;
+}
+
+.member:last-child {
+    border-bottom: none;
+}
+
+.member-name {
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: 26px;
+}
+
+.member-name:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: #1768d3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #1768d3;
+}
+
+.member-role {
+    font-size: 14px;
+    background-color: #eff6ff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    color: #1d4ed8;
+}
+
+.ROLE-me:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: #57c417;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #57c417;
+}
+
+.member-joinTime {
+    font-size: 14px;
+    color: #555;
+    margin-top: 5px;
+    display: block;
+}
+
+.member-joinTime .fas {
+    margin-right: 5px;
+}
+
+.member-joinTime span {
+    margin-left: 5px;
+}
+
+
+/* 空列表状态 */
+.empty-list {
+    background-color: #f8fafc;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    color: #64748b;
+    margin-top: 10px;
+    border: 1px dashed #cbd5e1;
+}
+
+.empty-list i {
+    font-size: 32px;
+    margin-bottom: 12px;
+    display: block;
+    color: #cbd5e1;
+}
+
+.empty-list span {
+    font-size: 15px;
+    display: block;
+    font-weight: 500;
+}
+
+.empty-team-card{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+    text-align: center;
+    color: #6c757d;
+}
+
+.empty-team-card i{
+    font-size: 3rem;
+    margin-bottom: 20px;
+    opacity: 0.3;
+}
+
+.empty-team-card p{
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+/* 响应式设计 */
+@media (max-width: 992px) {
+    .container {
+        margin-left: 0;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .team-list {
+        grid-template-columns: 1fr;
+    }
+
+    .teams-header h2 {
+        font-size: 24px;
+    }
+
+    .team-items {
+        padding: 20px;
+    }
+}

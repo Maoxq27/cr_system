@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>学生池维护</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/nav.css">
+    <script src="/js/nav-info.js"></script>
+    <script src="/js/msg.js"></script>
+
+    <link rel="stylesheet" href="/css/teacher/students.css">
+</head>
+<body>
+<div th:replace="~{fragments/teacher :: sidebar}"></div>
+<div th:replace="~{fragments/teacher :: top-content}"></div>
+
+<div id="error" th:text="${error}" style="display: none"></div>
+<div id="success" th:text="${success}" style="display: none"></div>
+
+<div class="container">
+    <div class="table-header">
+        <h2 class="table-title"><i class="fas fa-clipboard-list"></i> 学生池维护</h2>
+        <div class="header-action">
+            <button class="btn-add" th:data-newUserId="${newUserId}">
+                <i class="fas fa-plus"></i>
+                添加学生
+            </button>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table class="table table-hover align-middle">
+            <thead>
+            <tr>
+                <th>编号</th>
+                <th>姓名</th>
+                <th>学号</th>
+                <th>专业</th>
+                <th>操作</th>
+            </tr>
+            </thead>
+            <tbody th:if="${StudentList != null and !StudentList.isEmpty()}">
+            <tr class="reg-item" th:each="student : ${StudentList}">
+                <td th:text="${student.userId}"></td>
+
+                <td>
+                    <strong th:text="${student.name}"></strong>
+                </td>
+
+                <td th:text="${student.stuId}"></td>
+
+                <td th:text="${student.major}"></td>
+
+                <td>
+                    <div class="action-btns">
+                        <button class="btn-icon edit-btn" th:data-userId="${student.userId}"
+                                th:data-name="${student.name}" th:data-stuId="${student.stuId}"
+                                th:data-major="${student.major}" th:data-grade="${student.grade}"
+                                th:data-phone="${student.phone}" th:data-email="${student.user.email}"
+                                th:data-registerTime="${student.user.registerTime}">
+                            <i class="fas fa-edit"></i>
+                        </button>
+
+                        <form th:action="@{/teacher/students/delete/{userId}(userId=${student.userId})}" method="post">
+                            <button type="submit" class="btn btn-delete">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+
+            <tbody th:if="${StudentList == null or StudentList.isEmpty()}">
+            <tr>
+                <td colspan="9" class="empty-state">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h3>暂无学生信息</h3>
+                    <p>暂无学生信息，请添加学生信息。</p>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="StudentModal modal" id="StudentModal">
+        <div class="modal-content">
+            <div class="form-header">
+                <h2><i class="fas fa-edit"></i>详细信息</h2>
+            </div>
+            <form id="editStudentForm" th:action="@{/teacher/students/change-student}" method="post">
+                <input type="hidden" id="userId" name="userId" readonly>
+
+                <div class="form-group">
+                    <label for="name">姓名</label>
+                    <input type="text" id="name" name="name" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="stuId">学号</label>
+                    <input type="text" id="stuId" name="stuId" class="form-control" required placeholder="12位学号">
+                </div>
+
+                <div class="form-group">
+                    <label for="major">专业</label>
+                    <input type="text" id="major" name="major" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="grade">年级</label>
+                    <input type="text" id="grade" name="grade" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">联系电话</label>
+                    <input type="text" id="phone" name="phone" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">邮箱</label>
+                    <input type="email" id="email" name="email" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerTime">注册时间</label>
+                    <input type="datetime-local" id="registerTime" name="registerTime" class="form-control" readonly>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">确认</button>
+                    <button type="button" class="btn-cancel">取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const modal = document.getElementById('StudentModal');
+        const closeBtn = document.querySelector('.btn-cancel');
+        const EditBtns = document.querySelectorAll('.edit-btn');
+
+        const btnAdd = document.querySelector('.btn-add');
+        const userIdInput = document.getElementById('userId')
+        const emailInput = document.getElementById('email')
+        const registerTimeInput = document.getElementById('registerTime')
+
+        function formatDateToMinutes(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0'); // 月份从0开始，需要加1
+            const day = String(date.getDate()).padStart(2, '0');
+            const hours = String(date.getHours()).padStart(2, '0');
+            const minutes = String(date.getMinutes()).padStart(2, '0');
+
+            return `${year}-${month}-${day}T${hours}:${minutes}`;
+        }
+
+        btnAdd.addEventListener('click', function() {
+            userIdInput.type = 'text';
+
+            userIdInput.value = this.dataset.newuserid;
+
+            registerTimeInput.value = formatDateToMinutes(new Date());
+            console.log(registerTimeInput.value)
+            emailInput.value = this.dataset.newuserid + '@student.com';
+            modal.style.display = 'flex';
+        });
+
+        EditBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const userId = this.dataset.userid;
+                const name = this.dataset.name;
+                const stuId = this.dataset.stuid;
+                const major = this.dataset.major;
+                const grade = this.dataset.grade;
+                const phone = this.dataset.phone;
+                const email = this.dataset.email;
+                const registerTime = this.dataset.registertime;
+
+                document.getElementById('userId').value = userId;
+                document.getElementById('name').value = name;
+                document.getElementById('stuId').value = stuId;
+                document.getElementById('major').value = major;
+                document.getElementById('grade').value = grade;
+                document.getElementById('phone').value = phone;
+                document.getElementById('email').value = email;
+                document.getElementById('registerTime').value = registerTime;
+
+                modal.style.display = 'flex';
+            });
+        });
+
+        closeBtn.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+    })
+</script>
+</body>
+</html>

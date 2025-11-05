@@ -1,0 +1,272 @@
+.container {
+    margin-left: 250px;
+    padding: 30px;
+    transition: all 0.3s ease;
+}
+
+.table-header {
+    background: linear-gradient(135deg, #3498db, #2c3e50);
+    color: white;
+    padding: 20px 25px;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    margin-bottom: 0;
+}
+
+th, td {
+    cursor: default;
+}
+.table-title {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: default;
+    display: flex;
+    align-items: center;
+}
+
+.table-title i {
+    margin-right: 12px;
+    font-size: 26px;
+}
+
+.filter-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.filter-section label {
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 16px;
+}
+
+.filter-select {
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: none;
+    background-color: white;
+    color: #2c3e50;
+    font-weight: 600;
+    cursor: pointer;
+    min-width: 150px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
+}
+
+.filter-select:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.3);
+}
+
+/* 表格容器样式 */
+.table-container {
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    margin-bottom: 40px;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+/* 表格样式 */
+.table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.table th {
+    background-color: #f8f9fa;
+    padding: 18px 20px;
+    text-align: left;
+    font-weight: 700;
+    color: #2c3e50;
+    border-bottom: 2px solid #e1e5eb;
+    position: sticky;
+    top: 0;
+}
+
+.table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #edf1f5;
+    vertical-align: middle;
+    font-size: 15px;
+}
+
+.table tbody tr {
+    transition: all 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background-color: #f8fbfe;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(52, 152, 219, 0.15);
+}
+
+.status-badge {
+    padding: 8px 15px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+    cursor: default;
+    display: inline-block;
+    min-width: 85px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    vertical-align: middle;
+}
+
+/* 增强状态颜色区分 */
+.status-WAIT {
+    background: linear-gradient(to right, #f39c12, #e67e22);
+    box-shadow: 0 2px 6px rgba(243, 156, 18, 0.4);
+}
+
+.status-PASS {
+    background: linear-gradient(to right, #2ecc71, #27ae60);
+    box-shadow: 0 2px 6px rgba(46, 204, 113, 0.4);
+}
+
+.status-REFUSE {
+    background: linear-gradient(to right, #e74c3c, #c0392b);
+    box-shadow: 0 2px 6px rgba(231, 76, 60, 0.4);
+}
+
+
+.action-btns {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.btn-icon:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+.btn-pass {
+    background: linear-gradient(to bottom, #2ecc71, #27ae60);
+}
+
+.btn-pass:hover {
+    background: linear-gradient(to bottom, #27ae60, #219653);
+}
+
+.btn-wait {
+    background: linear-gradient(to right, #f39c12, #e67e22);
+}
+
+.btn-wait:hover {
+    background: linear-gradient(to right, #e7981a, #e77311);
+}
+.btn-refuse {
+    background: linear-gradient(to bottom, #e74c3c, #c0392b);
+}
+
+.btn-refuse:hover {
+    background: linear-gradient(to bottom, #c0392b, #a83226);
+}
+
+.btn-delete {
+    background: linear-gradient(to bottom, #7f8c8d, #636e72);
+}
+
+.btn-delete:hover {
+    background: linear-gradient(to bottom, #636e72, #4a5356);
+}
+
+/* 队员显示样式 */
+.members {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.members span {
+    padding: 8px 12px;
+    background: linear-gradient(to right, #eef7ff, #e3f2fd);
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    border-left: 4px solid #3498db;
+}
+
+/* 空表格样式 */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.empty-state i {
+    font-size: 72px;
+    color: #bdc3c7;
+    margin-bottom: 20px;
+    opacity: 0.7;
+}
+
+.empty-state h3 {
+    font-size: 24px;
+    color: #7f8c8d;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.empty-state p {
+    font-size: 16px;
+    color: #95a5a6;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* 响应式调整 */
+@media (max-width: 1200px) {
+    .container {
+        margin-left: 70px;
+    }
+}
+
+@media (max-width: 992px) {
+    .table-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .filter-section {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.table tbody tr {
+    animation: fadeIn 0.4s ease forwards;
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>密码重置</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/reset.css}">
+    <script th:src="@{/js/msg.js}"></script>
+</head>
+<body>
+
+<div class = "reset-card">
+    <div class = "card-top">
+        <h1>密码重置</h1>
+    </div>
+
+    <div id="error" th:text="${error}" style="display: none"></div>
+    <div id="success" th:text="${success}" style="display: none"></div>
+
+    <div class="card-form">
+        <form id="resetForm" th:action="@{/api/reset}" method="post">
+            <div class="input-group">
+                <label for="account">
+                    <i class="fas fa-fingerprint">账号</i>
+                    <input type="text" id="account" name="account" placeholder="请输入账号" th:readonly="${session_exists}" th:value="${account}">
+                </label>
+
+                <label for="password">
+                    <i class="fas fa-lock">新密码</i>
+                    <input type="password" id="password" name="password" placeholder="请输入新密码" required>
+                </label>
+
+                <label for="confirmPassword">
+                    <i class="fas fa-redo">确认密码</i>
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="请重复新密码" required>
+                </label>
+
+                <button type="submit" class="reset-btn" id="resetButton">确认</button>
+                <button type="button" class="back-btn" id="backButton" th:attr="data-BackUrl=${back_url}" onclick="Back()">返回</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    var back_url = document.getElementById("backButton").getAttribute('data-BackUrl');
+
+    function Back() {
+        if (back_url){
+            window.location.href = back_url;
+        }else {
+            window.location.href = "/login";
+        }
+    }
+</script>
+</body>
+</html>

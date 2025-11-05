@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>队伍池维护</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/nav.css">
+    <script src="/js/nav-info.js"></script>
+    <script src="/js/msg.js"></script>
+
+    <script src="/js/teacher/teams.js"></script>
+
+    <link rel="stylesheet" href="/css/teacher/teams.css">
+</head>
+<body>
+<div th:replace="~{fragments/teacher :: sidebar}"></div>
+<div th:replace="~{fragments/teacher :: top-content}"></div>
+
+<div id="error" th:text="${error}" style="display: none"></div>
+<div id="success" th:text="${success}" style="display: none"></div>
+
+<div class="container">
+    <div class="teams-header">
+        <div class="header-left">
+            <h2>队伍池维护</h2>
+        </div>
+
+        <div class="header-right">
+            <button class="addTeam-btn">
+                <i class="fas fa-plus"></i>
+                添加队伍
+            </button>
+        </div>
+    </div>
+
+    <div class="team-list" th:if="${teamInfoList != null and !teamInfoList.isEmpty()}">
+        <div class="team-items" th:each="team : ${teamInfoList}">
+            <h2 th:text="${team.team.name}"></h2>
+
+
+            <div class="addMember-btn" th:if="${team.members.size() < 4}">
+                <button class="add-btn" th:data-teamId="${team.team.teamId}" th:data-teamName="${team.team.name}">
+                    <i class="fas fa-user-plus"></i>
+                    添加队员
+                </button>
+            </div>
+
+            <div class="team-item">
+                <div class="members" th:if="${!team.members.isEmpty()}">
+
+                    <span class="member-header"><i class="fas fa-users"></i>队员</span>
+
+                    <div class="member" th:each="member : ${team.members}">
+                        <div class="change-btn-div">
+                            <button class="change-btn" th:data-id="${member.student.userId}" th:data-name="${member.student.name}"
+                                     th:data-teamId="${team.team.teamId}">
+                                <i class="fas fa-angle-right"></i>
+                            </button>
+                        </div>
+                        <span class="member-name" th:text="${member.student.name}" th:classappend="'ROLE-' + ${member.tmRole == 'CAPTAIN' ? 'captain' : 'other'}"></span>
+                        <span class="member-role">身份：<span th:text="${member.tmRole == 'CAPTAIN' ? '队长' : '队员'}"></span></span>
+                        <span class="member-joinTime">于<span th:text="${member.joinTime}"></span> 加入</span>
+                    </div>
+
+                    <div class="empty-list" th:if="${team.members.size() == 1}">
+                        <i class="fas fa-user-friends"></i>
+                        <span>还没有队员加入</span>
+                    </div>
+                </div>
+
+                <div class="empty-list" th:if="${team.members.isEmpty()}">
+                    <i class="fas fa-user-friends"></i>
+                    <span>还没有队员加入</span>
+                </div>
+
+            </div>
+
+            <div class="team-item">
+                <span><i class="fas fa-calendar-alt"></i>创建时间</span>
+                <span th:text="${team.team.createdTime}"></span>
+            </div>
+
+            <div class="button-container">
+                <div class="change-teamName">
+                    <button class="change-teamName-btn" th:data-id="${team.team.teamId}" th:data-Name="${team.team.name}">
+                        修改队名
+                    </button>
+                </div>
+
+                <div class="delete-team">
+                    <form th:action="@{/teacher/teams/deleteTeam/{teamId}(teamId=${team.team.teamId})}" method="post">
+                        <button class="delete-btn">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="empty-team-card" th:if="${teamInfoList == null || teamInfoList.isEmpty()}">
+        <i class="fas fa-ban"></i>
+        <p>暂无指导的队伍</p>
+    </div>
+
+    <div class="modal" id="addTeamModal">
+        <div class="modal-content">
+            <h2><i class="fas fa-plus"></i> 添加队伍</h2>
+
+            <form class="addTeam-form" th:action="@{/teacher/teams/addTeam}" method="post">
+                <div class="form-group">
+                    <label for="newTeamName">队伍名称</label>
+                    <input type="text" id="newTeamName" name="newTeamName" required>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="confirm-btn">确认</button>
+                </div>
+            </form>
+
+            <button class="btn cancel-btn cancelTeamModal-Btn">
+                <i class="fas fa-times"></i>取消
+            </button>
+        </div>
+    </div>
+
+    <div class="modal" id="ChangeTeamNameModal">
+        <div class="modal-content">
+            <h2><i class="fas fa-plus"></i> 修改队名</h2>
+
+            <form class="changeTeamName-form" th:action="@{/teacher/teams/changeTeamName}" method="post">
+                <div class="form-group">
+                    <label for="newName">队伍名称</label>
+                    <input type="hidden" id="id" name="id">
+                    <input type="text" id="newName" name="newName" required>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="confirm-btn">确认</button>
+                </div>
+            </form>
+
+            <button class="btn cancel-btn cancelTeamName-Btn">
+                <i class="fas fa-times"></i>取消
+            </button>
+        </div>
+    </div>
+
+    <div class="modal" id="addMemberModal">
+        <div class="modal-content">
+            <div class="form-header">
+                <h2><i class="fas fa-user-plus"></i> 添加队员</h2>
+                <div class="controls">
+                    <div class="controls-left">
+                        <button class="btn btn-clear" id="clearAllBtn">
+                            <i class="fas fa-times-circle"></i>清除选择
+                        </button>
+
+                        <span class="counter">已选择：<span id="selectedCount">0</span>名学生（最多4名）</span>
+                    </div>
+
+                    <div class="controls-right">
+                        <form th:action="@{/teacher/teams/addMember}" method="post">
+                            <input type="hidden" name="teamId" id="form-teamId">
+                            <input type="hidden" name="members" id="form-Members">
+
+                            <button class="btn btn-confirm" id="confirmBtn">
+                                <i class="fas fa-paper-plane"></i>确认
+                            </button>
+                        </form>
+
+                        <button class="btn cancel-btn cancelMemberModal-Btn" id="cancelMemberModal-Btn">
+                            <i class="fas fa-times"></i>取消
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="students">
+                <div class="form-group">
+                    <span>编号：<span id="teamId"></span> </span>
+                </div>
+
+                <div class="form-group">
+                    <h2>队伍名称：<span id="teamName"></span> </h2>
+                </div>
+
+                <div class="student-list" th:if="${studentList != null and !studentList.isEmpty()}">
+                    <div class="form-group">
+                        <div class="student-item" th:each="student : ${studentList}">
+                            <div class="item-header">
+                                <h3 th:text="${student.name}"></h3>
+                                <label class="item-checkbox">
+                                    <input type="checkbox" class="member-checkbox" th:data-id="${student.userId}">
+                                </label>
+                            </div>
+
+                            <p><i class="fas fa-id-card"></i>学号：<span th:text="${student.stuId}"></span> </p>
+                            <div class="item-body">
+                                <span th:text="${student.major}"></span>
+                                <span th:text="${student.grade}"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="empty-list" th:if="${studentList == null || studentList.isEmpty()}">
+                    <i class="fas fa-user-friends"></i>
+                    <span>暂无学生</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="changeMemberModal">
+        <div class="modal-content">
+            <div class="form-header">
+                <h2><i class="fas fa-user-plus"></i> 更换队员</h2>
+                <div class="controls">
+                    <div class="controls-right">
+                        <form th:action="@{/teacher/teams/changeMember}" method="post">
+                            <input type="hidden" name="teamId" id="c-form-teamId">
+                            <input type="hidden" name="oldId" id="form-oldId">
+                            <input type="hidden" name="newId" id="form-newId">
+
+                            <button class="btn btn-confirm" id="c-confirmBtn">
+                                <i class="fas fa-paper-plane"></i>确认
+                            </button>
+                        </form>
+
+                        <button class="btn cancel-btn cancelChangeMemberModal-Btn" id="cancelChangeMemberModal-Btn">
+                            <i class="fas fa-times"></i>取消
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="students">
+                <div class="form-group">
+                    <span>ID：<span id="oldUserId"></span> </span>
+                    <span style="display: none" id="member-teamId"></span>
+                </div>
+
+                <div class="form-group">
+                    <h2>原成员：<span id="oldUserName"></span> </h2>
+                    <span>请选择替换他（她）的学生</span>
+                </div>
+
+                <div class="student-list" th:if="${studentList != null and !studentList.isEmpty()}">
+                    <div class="form-group">
+                        <div class="student-item" th:each="student : ${studentList}">
+                            <div class="item-header">
+                                <h3 th:text="${student.name}"></h3>
+                                <label class="item-checkbox">
+                                    <input type="checkbox" class="c-member-checkbox" th:data-id="${student.userId}">
+                                </label>
+                            </div>
+
+                            <p><i class="fas fa-id-card"></i>学号：<span th:text="${student.stuId}"></span> </p>
+                            <div class="item-body">
+                                <span th:text="${student.major}"></span>
+                                <span th:text="${student.grade}"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="empty-list" th:if="${studentList == null || studentList.isEmpty()}">
+                    <i class="fas fa-user-friends"></i>
+                    <span>暂无学生</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+</script>
+
+</body>
+</html>

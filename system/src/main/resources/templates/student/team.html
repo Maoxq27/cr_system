@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>我的队伍</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/nav.css">
+    <script src="/js/nav-info.js"></script>
+
+    <link rel="stylesheet" href="/css/student/team.css">
+</head>
+<body>
+    <div th:replace="~{fragments/student :: sidebar}"></div>
+    <div th:replace="~{fragments/student :: top-content}"></div>
+
+    <div class="container">
+
+        <div class="teams-header">
+            <h2>我加入的队伍</h2>
+        </div>
+
+        <div class="team-list" th:if="${teamInfo != null and !teamInfo.isEmpty()}">
+            <div class="team-items" th:each="team : ${teamInfo}">
+
+                <h2 th:text="${team.team.name}"></h2>
+
+                <div class="team-item">
+                    <span><i class="fas fa-book-open"></i>指导老师：</span>
+                    <span th:text="${team.team.th.name}"></span>
+                </div>
+
+                <div class="team-item">
+                    <div class="members" th:if="${!team.members.isEmpty()}">
+
+                        <span class="member-header"><i class="fas fa-users"></i>队员</span>
+
+                        <div class="member" th:each="member : ${team.members}">
+                            <span class="member-name" th:text="${member.student.name}" th:classappend="'ROLE-' + ${member.student.userId.equals(user_id) ? 'me' : 'other'}"></span>
+                            <span class="member-role">身份：<span th:text="${member.tmRole == 'CAPTAIN' ? '队长' : '队员'}"></span></span>
+                            <span class="member-joinTime">于<span th:text="${member.joinTime}"></span> 加入</span>
+                        </div>
+
+                        <div class="empty-list" th:if="${team.members.size() == 1}">
+                            <i class="fas fa-user-friends"></i>
+                            <span>还没有队员加入</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="team-item">
+                    <span><i class="fas fa-calendar-alt"></i>创建时间</span>
+                    <span th:text="${team.team.createdTime}"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="empty-team-card" th:if="${teamInfo == null || teamInfo.isEmpty()}">
+            <i class="fas fa-ban"></i>
+            <p>暂无参加的队伍</p>
+        </div>
+
+    </div>
+
+</body>
+</html>

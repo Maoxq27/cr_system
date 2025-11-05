@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>用户信息维护</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/nav.css">
+    <script src="/js/nav-info.js"></script>
+    <script src="/js/msg.js"></script>
+
+    <link rel="stylesheet" href="/css/admin/user-management.css">
+    <script src="/js/admin/user-management.js"></script>
+</head>
+<body>
+    <div th:replace="~{fragments/admin :: sidebar}"></div>
+    <div th:replace="~{fragments/admin :: top-content}"></div>
+
+    <div id="error" th:text="${error}" style="display: none"></div>
+    <div id="success" th:text="${success}" style="display: none"></div>
+
+    <div class="container">
+        <div class="header">
+            <h2 class="title"><i class="fas fa-clipboard-list"></i>用户管理列表</h2>
+            <div class="list-actions">
+                <div class="addUser">
+                    <button class="btn-add add-student-btn" th:data-newStudentId="${newStudentUserId}" th:data-currentTime="${currentTime}">
+                        <i class="fas fa-plus"></i>
+                        添加学生
+                    </button>
+
+                    <button class="btn-add add-teacher-btn" th:data-newTeacherId="${newTeacherUserId}" th:data-currentTime="${currentTime}">
+                        <i class="fas fa-plus"></i>
+                        添加教师
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="list-header">
+            <div class="student-header">
+                <div class="list-title">
+                    <i class="fas fa-user-graduate"></i>
+                    <h2 class="title">学生信息列表</h2>
+                </div>
+                <div class="count">
+                    <span class="student-count" th:text="${StudentCount}"></span>
+                </div>
+            </div>
+
+            <div class="teacher-header">
+                <div class="list-title">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h2 class="title">教师信息列表</h2>
+                </div>
+                <div class="count">
+                    <span class="teacher-count" th:text="${TeacherCount}"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="user-list">
+            <div class="student-list">
+                <div class="student-header">
+                    <div class="list-title">
+                        <i class="fas fa-user-graduate"></i>
+                        <h2 class="title">学生信息</h2>
+                    </div>
+                </div>
+
+                <div th:if="${StudentList != null and !StudentList.isEmpty()}">
+                    <div class="details-card" th:each="student : ${StudentList}">
+                        <div class="card-header">
+                            <h3 class="name" th:text="${student.name}"></h3>
+                            <span style="color: #7f8c8d; font-size: 0.9rem;">id:<span class="id" th:text="${student.user.userId}"></span></span>
+                        </div>
+
+                        <div class="card-row">
+                            <div class="info-item">
+                                <span class="label">学号</span>
+                                <span class="value" th:text="${student.stuId}"></span>
+                            </div>
+
+                            <div class="info-item">
+                                <span class="label">专业</span>
+                                <span class="value" th:text="${student.major}"></span>
+                            </div>
+                        </div>
+
+                        <div class="card-actions">
+                            <button class="btn s-btn-view" th:data-userId="${student.userId}"
+                                    th:data-name="${student.name}" th:data-stuId="${student.stuId}"
+                                    th:data-major="${student.major}" th:data-grade="${student.grade}"
+                                    th:data-phone="${student.phone}" th:data-email="${student.user.email}"
+                                    th:data-registerTime="${student.user.registerTime}">
+                                <i class="fas fa-eye"></i>
+                            </button>
+
+                            <form th:action="@{/admin/user/delete/{userId}(userId=${student.userId})}" method="post">
+                                <button class="btn btn-delete">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div th:if="${StudentList == null or StudentList.isEmpty()}" class="empty-list">
+                    <i class="fas fa-clipboard-list"></i>
+                    <p>暂无学生信息</p>
+                </div>
+            </div>
+
+            <div class="teacher-list">
+                <div class="teacher-header">
+                    <div class="list-title">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <h2 class="title">教师信息</h2>
+                    </div>
+                </div>
+                <div th:if="${TeacherList != null and !TeacherList.isEmpty()}">
+                    <div class="details-card" th:each="teacher : ${TeacherList}">
+                        <div class="card-header">
+                            <h3 class="name" th:text="${teacher.name}"></h3>
+                            <span style="color: #7f8c8d;font-size: 0.9rem;">id:<span class="id" th:text="${teacher.user.userId}"></span></span>
+                        </div>
+
+                        <div class="card-row">
+                            <div class="info-item">
+                                <span class="label">工号</span>
+                                <span class="value" th:text="${teacher.thId}"></span>
+                            </div>
+
+                            <div class="info-item">
+                                <span class="label">所属院系</span>
+                                <span class="value" th:text="${teacher.department}"></span>
+                            </div>
+                        </div>
+
+                        <div class="card-actions">
+                            <button class="btn t-btn-view" th:data-userId="${teacher.userId}"
+                                    th:data-name="${teacher.name}" th:data-thId="${teacher.thId}"
+                                    th:data-department="${teacher.department}"
+                                    th:data-phone="${teacher.phone}" th:data-email="${teacher.user.email}"
+                                    th:data-registerTime="${teacher.user.registerTime}">
+                                <i class="fas fa-eye"></i>
+                            </button>
+
+                            <form th:action="@{/admin/user/delete/{userId}(userId=${teacher.userId})}" method="post">
+                                <button class="btn btn-delete">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div th:if="${TeacherList == null or TeacherList.isEmpty()}" class="empty-list">
+                    <i class="fas fa-clipboard-list"></i>
+                    <p>暂无教师信息</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="StudentModal modal" id="StudentModal">
+            <div class="modal-content">
+                <div class="form-header">
+                    <h2><i class="fas fa-edit"></i>详细信息</h2>
+                </div>
+                <form id="editStudentForm" th:action="@{/admin/user/change-student}" method="post">
+                    <input type="hidden" id="s-userId" name="userId" readonly>
+
+                    <div class="form-group">
+                        <label for="s-name">姓名</label>
+                        <input type="text" id="s-name" name="name" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stuId">学号</label>
+                        <input type="text" id="stuId" name="stuId" class="form-control" required placeholder="12位学号">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="major">专业</label>
+                        <input type="text" id="major" name="major" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="grade">年级</label>
+                        <input type="text" id="grade" name="grade" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="s-phone">联系电话</label>
+                        <input type="text" id="s-phone" name="phone" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="s-email">邮箱</label>
+                        <input type="email" id="s-email" name="email" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="s-registerTime">注册时间</label>
+                        <input type="datetime-local" id="s-registerTime" name="registerTime" class="form-control" readonly>
+                    </div>
+
+                    <button type="submit" class="btn-submit">确认</button>
+                    <button type="button" class="s-btn-cancel">取消</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="TeacherModal modal" id="TeacherModal">
+            <div class="modal-content">
+                <div class="form-header">
+                    <h2><i class="fas fa-edit"></i>详细信息</h2>
+                </div>
+                <form id="editTeacherFormForm" th:action="@{/admin/user/change-teacher}" method="post">
+                    <input type="hidden" id="t-userId" name="userId" readonly>
+
+                    <div class="form-group">
+                        <label for="t-name">姓名</label>
+                        <input type="text" id="t-name" name="name" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="thId">工号</label>
+                        <input type="text" id="thId" name="thId" class="form-control" required placeholder="12位工号">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="department">所属院系</label>
+                        <input type="text" id="department" name="department" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="t-phone">联系电话</label>
+                        <input type="text" id="t-phone" name="phone" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="t-email">邮箱</label>
+                        <input type="email" id="t-email" name="email" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="t-registerTime">注册时间</label>
+                        <input type="datetime-local" id="t-registerTime" name="registerTime" class="form-control" readonly>
+                    </div>
+
+                    <button type="submit" class="btn-submit">确认</button>
+                    <button type="button" class="t-btn-cancel">取消</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

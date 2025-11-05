@@ -1,0 +1,389 @@
+.container {
+    margin-left: 250px;
+    padding: 20px;
+}
+
+/* 列表头部样式 */
+.list-header {
+    background: linear-gradient(135deg, #3498db, #2c3e50);
+    color: white;
+    padding: 20px;
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.list-title {
+    font-size: 24px;
+    font-weight: 600;
+    cursor: default;
+}
+
+.list-title i {
+    margin-right: 10px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+}
+
+.btn-add {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    margin-right: 15px;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+}
+
+.btn-add:hover {
+    background-color: #218838;
+}
+
+.btn-add i {
+    margin-right: 5px;
+}
+
+.filter-section {
+    display: flex;
+    align-items: center;
+}
+
+.filter-section label {
+    margin-right: 10px;
+    font-weight: 500;
+}
+
+.filter-select {
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: none;
+    background-color: white;
+    color: #333;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* 竞赛项目样式 */
+.comp-list {
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.comp-item {
+    padding: 20px;
+    border-bottom: 1px solid #eaeaea;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    border-radius: 10px;
+}
+
+.comp-item:hover {
+    background-color: #dcd9d9;
+}
+
+.comp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.comp-id {
+    font-size: 14px;
+    color: #777;
+    cursor: default;
+}
+
+/* 状态徽章样式 */
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    cursor: default;
+}
+
+.status-WAIT {
+    background-color: #f39c12;
+}
+
+.status-PASS {
+    background-color: #2ecc71;
+}
+
+.status-REFUSE {
+    background-color: #e74c3c;
+}
+
+.status-UNKNOW {
+    background-color: #95a5a6;
+}
+
+.comp-name {
+    font-size: 20px;
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-weight: 600;
+    cursor: default;
+}
+
+.comp-description {
+    margin-bottom: 10px;
+}
+
+/* 详细信息三列布局 */
+.comp-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 15px;
+    cursor: default;
+}
+
+.comp-detail {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+}
+
+.detail-icon {
+    color: #3498db;
+    margin-right: 8px;
+    width: 16px;
+    text-align: center;
+}
+
+/* 底部样式 */
+.comp-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.comp-state {
+    display: flex;
+    align-items: center;
+}
+
+.state-icon {
+    color: #3498db;
+    margin-right: 8px;
+}
+
+.state-text {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: default;
+}
+
+/* 时间状态样式 */
+.state-noStart {
+    color: #2ecc71;
+}
+.state-registering {
+    color: #3498db;
+}
+
+.state-ended {
+    color: #7f8c8d;
+}
+
+.state-ongoing {
+    color: #d79d1d;
+}
+
+.state-closed {
+    color: #f39c12;
+}
+
+.comp-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-icon {
+    padding: 8px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    transition: all 0.2s ease;
+}
+
+.btn-edit {
+    background-color: #3498db;
+}
+
+.btn-edit:hover {
+    background-color: #2980b9;
+}
+
+.btn-approve {
+    background-color: #2ecc71;
+}
+
+.btn-approve:hover {
+    background-color: #27ae60;
+}
+
+.btn-wait {
+    background: #e67e22;
+}
+
+.btn-wait:hover {
+    background: #e77311;
+}
+
+.btn-reject {
+    background-color: #e74c3c;
+}
+
+.btn-reject:hover {
+    background-color: #c0392b;
+}
+
+.btn-delete {
+    background-color: #7f8c8d;
+}
+
+.btn-delete:hover {
+    background-color: #636e72;
+}
+
+/* 空列表样式 */
+.empty-list {
+    text-align: center;
+    padding: 40px;
+    color: #7f8c8d;
+}
+
+.empty-list i {
+    font-size: 60px;
+    margin-bottom: 20px;
+    color: #bdc3c7;
+}
+
+.empty-list p {
+    font-size: 18px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 700px;
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+    animation: modalopen 0.3s;
+}
+
+@keyframes modalopen {
+    from {opacity: 0; transform: translateY(-50px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.form-header h2 {
+    color: #2c3e50;
+}
+
+.form-header h2 i {
+    color: #3498db;
+    margin-right: 10px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.form-col {
+    flex: 1;
+}
+
+.btn-submit, .btn-cancel {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-submit {
+    background-color: #3498db;
+    color: white;
+}
+
+.btn-submit:hover {
+    background-color: #2980b9;
+}
+
+.btn-cancel {
+    background-color: #95a5a6;
+    color: white;
+}
+
+.btn-cancel:hover {
+    background-color: #7f8c8d;
+}
